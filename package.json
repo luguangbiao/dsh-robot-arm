@@ -1,0 +1,46 @@
+{
+  "name": "@local/dsh-robot-arm",
+  "version": "1.6.30",
+  "private": false,
+  "type": "module",
+  "description": "Mechanical-arm control, diagnostics, LAN scan, OCR, template matching, and event-editor (storyboard) editing over the device HTTP API, plus a sidebar panel.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "lib",
+    "assets",
+    "locale/*.json",
+    "docs",
+    "test",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "dependencies": {
+    "jpeg-js": "^0.4.4",
+    "serialport": "^13.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luguangbiao/dsh-robot-arm.git"
+  }
+}

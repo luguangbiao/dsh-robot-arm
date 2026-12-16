@@ -1,0 +1,38 @@
+- insert:
+    - id: robot-arm
+      name: '@local/dsh-robot-arm'
+      config:
+        # 一般不用填：浮窗点「扫描」会自动发现设备并记住（默认 apiKey=admin；改过 Key 才需要配）
+        devices: []
+        # stateDir 默认 ~/.dsh/robot-arm，无需配置
+        ocr:
+          # 仅本地 OCR：auto=有 GPU 用 GPU(RapidOCR DirectML/CUDA)，否则 CPU
+          engine: auto
+          # 本机 GPU OCR 的 Python（需 rapidocr_onnxruntime + onnxruntime GPU provider）
+          # python: python
+          # 缺少本地引擎时自动创建 venv 并 pip 安装 RapidOCR（Windows: DirectML，Linux: CUDA/CPU，macOS: CPU）
+          # autoProvision: true
+          # 本地 CPU 引擎（可选；不填用默认已安装路径）
+          # binary: <huiyan-ocr 可执行文件>
+          # models: <OCR 模型目录>
+          # 默认不自动下载运行时；如需自动安装，显式配置 manifestUrl + autoInstall:true
+          # manifestUrl: https://your-server/robot-arm/runtime/manifest.json
+          # autoInstall: false
+        transform:
+          mode: local
+          quality: 85
+        # 本地 TTS：插件自带服务（Piper 自动按系统下载；无 Piper 用系统语音兜底）
+        # 反馈：生产版默认关闭；开启后只上报结构化事件（无图片/OCR 文本/TTS 文本）
+        feedback:
+          enabled: false
+        # 自动升级：1 小时心跳检查一次；下载校验后安装，重启 DSH 生效
+        update:
+          enabled: true
+          # intervalMs: 3600000
+        tts:
+          # 默认取本机局域网 IP:8080；也可 external 指向自己的本地 TTS
+          # url: http://<本机局域网IP>:8080/tts
+          # port: 8080
+          # managed: true
+          # piperBin: <piper 可执行文件>
+          # piperModel: <zh_CN-huayan-medium.onnx>

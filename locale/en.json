@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Robot arm",
+    "description": "Drives the mechanical arm over its device HTTP API: status and diagnostics, motion, capture, LAN scan, OCR, template matching, speech, and event-editor (storyboard) read/write/view, with a sidebar panel.",
+    "detail": "docs/DETAIL.md"
+  }
+}
