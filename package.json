@@ -1,9 +1,9 @@
 {
   "name": "@local/dsh-robot-arm",
-  "version": "1.6.30",
-  "private": false,
+  "version": "1.6.31",
+  "private": true,
   "type": "module",
-  "description": "Mechanical-arm control, diagnostics, LAN scan, OCR, template matching, and event-editor (storyboard) editing over the device HTTP API, plus a sidebar panel.",
+  "description": "四代机械臂辅助插件",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -38,9 +38,5 @@
   "dependencies": {
     "jpeg-js": "^0.4.4",
     "serialport": "^13.0.0"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/luguangbiao/dsh-robot-arm.git"
   }
 }
