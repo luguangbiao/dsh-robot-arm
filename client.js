@@ -1839,7 +1839,7 @@ window.__ModuleLoader__.load({
                     ? `升级成功，当前版本 v${pluginVersion}。\n点击「确定」关闭提示。`
                     : updateHotReload.error
                       ? `新版本 v${updateNotice.version} 已安装，但热加载失败：${updateHotReload.error}\n请重启 DSH 后生效。点击「确定」关闭提示。`
-                      : `新版本 v${updateNotice.version} 已安装，正在热加载。\n稍后刷新页面即可；若标题版本尚未更新，再重启 DSH 生效。点击「确定」关闭提示。`),
+                      : `新版本 v${updateNotice.version} 已安装，正在热加载（通常 5–15 秒）。\n稍后刷新页面即可；若超过 20 秒仍未更新，标题会提示热加载失败，请重启 DSH。点击「确定」关闭提示。`),
                 h('div', { className: 'raf-modal-actions' },
                   h('button', { className: 'raf-btn raf-btn-primary', type: 'button', onClick: confirmUpdateNotice }, '确定')),
               ),
@@ -1869,7 +1869,7 @@ window.__ModuleLoader__.load({
               setDrag({ mode: 'move', pointerX: event.clientX, pointerY: event.clientY, startX: pos.x, startY: pos.y })
             },
           },
-          h('span', { className: 'raf-title', title: pluginVersion ? `robot-arm 插件 v${pluginVersion}${updateVersion ? (updateHotReload.error ? `，v${updateVersion} 热加载失败，需要重启 DSH：${updateHotReload.error}` : updateHotReload.available ? `，正在热加载 v${updateVersion}` : `，已下载 v${updateVersion}，重启 DSH 生效`) : ''}` : 'robot-arm 插件' },
+          h('span', { className: 'raf-title', title: pluginVersion ? `robot-arm 插件 v${pluginVersion}${updateVersion ? (updateHotReload.error ? `，v${updateVersion} 热加载失败，需要重启 DSH：${updateHotReload.error}` : updateHotReload.available ? `，正在热加载 v${updateVersion}（通常 5–15 秒）` : `，已下载 v${updateVersion}，重启 DSH 生效`) : ''}` : 'robot-arm 插件' },
             pluginVersion ? `📷 摄像头 v${pluginVersion}${updateVersion ? (updateHotReload.error ? ` · v${updateVersion} 热加载失败` : updateHotReload.available ? ` · 正在热加载 v${updateVersion}…` : ` · 已下载 v${updateVersion}（重启生效）`) : ''}` : '📷 摄像头'),
           h(
             'select',

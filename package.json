@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-robot-arm",
-  "version": "1.6.31",
+  "version": "1.6.32",
   "private": true,
   "type": "module",
   "description": "四代机械臂辅助插件",
